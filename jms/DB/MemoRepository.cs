@@ -32,7 +32,7 @@ public class MemoRepository
         return _db.ExecuteDataTable(sql);
     }
 
-    public int InsertMemo(string content, string bgColor = "LightYellow", string fontName = "맑은 고딕", int fontSize = 10, string fontColor = "Black")
+    public int InsertMemo(string content, string bgColor = "Black", string fontName = "맑은 고딕", int fontSize = 11, string fontColor = "White")
     {
         string sql = @"INSERT INTO MemoTable (Content, BackgroundColor, FontName, FontSize, FontColor) 
                        VALUES (@content, @bg, @font, @size, @fcolor); 

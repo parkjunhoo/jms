@@ -126,7 +126,7 @@ namespace jms.Page
             // 오른쪽 패널
             PanelControl rightPanel = new PanelControl();
             rightPanel.Dock = DockStyle.Right;
-            rightPanel.Width = 40;
+            rightPanel.Width = 50;
             rightPanel.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             rightPanel.Appearance.BackColor = Color.FromName(bgColor);
             rightPanel.Appearance.Options.UseBackColor = true;
@@ -135,7 +135,7 @@ namespace jms.Page
             SimpleButton settingsBtn = new SimpleButton();
             settingsBtn.Appearance.BackColor = Color.LightBlue;
             settingsBtn.Appearance.Options.UseBackColor = true;
-            settingsBtn.Text = "⚙";  // 이모지 변경 가능
+            settingsBtn.Text = "✎";  // 이모지 변경 가능
             settingsBtn.Dock = DockStyle.Top;
             settingsBtn.Height = 80;
             settingsBtn.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
@@ -169,7 +169,7 @@ namespace jms.Page
             SimpleButton delBtn = new SimpleButton();
             delBtn.Appearance.BackColor = Color.LightCoral;
             delBtn.Appearance.Options.UseBackColor = true;
-            delBtn.Text = "❌";
+            delBtn.Text = "🗙";
             delBtn.Dock = DockStyle.Fill;
             delBtn.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             delBtn.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
