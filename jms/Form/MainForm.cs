@@ -13,7 +13,7 @@ namespace jms.Form
         private void MainForm_Load(object sender, EventArgs e)
         {
             p_main.Controls.Clear();
-            LoadPage(new Contact());
+            LoadPage(new Home());
         }
 
         private void LoadPage(UserControl page)
@@ -23,6 +23,5 @@ namespace jms.Form
             p_main.Controls.Add(page);
             page.Visible = true;
         }
-
     }
 }

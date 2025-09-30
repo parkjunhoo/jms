@@ -41,9 +41,9 @@
             barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
             barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
             barDockControlRight = new DevExpress.XtraBars.BarDockControl();
-            popupMenu1 = new DevExpress.XtraBars.PopupMenu(components);
             barButtonItemEdit = new DevExpress.XtraBars.BarButtonItem();
             barButtonItemDelete = new DevExpress.XtraBars.BarButtonItem();
+            popupMenu1 = new DevExpress.XtraBars.PopupMenu(components);
             ((System.ComponentModel.ISupportInitialize)accordionControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)barManager1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)popupMenu1).BeginInit();
@@ -58,7 +58,6 @@
             accordionControl1.Size = new Size(250, 722);
             accordionControl1.TabIndex = 0;
             accordionControl1.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
-            accordionControl1.MouseUp += accordionControl1_MouseUp;
             // 
             // accordionControlElement1
             // 
@@ -66,7 +65,6 @@
             accordionControlElement1.Name = "accordionControlElement1";
             accordionControlElement1.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             accordionControlElement1.Text = "그룹 추가";
-            accordionControlElement1.Click += accordionControlElement1_Click;
             // 
             // accordionControlElement2
             // 
@@ -162,12 +160,6 @@
             barDockControlRight.Manager = barManager1;
             barDockControlRight.Size = new Size(0, 722);
             // 
-            // popupMenu1
-            // 
-            popupMenu1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barButtonItemEdit), new DevExpress.XtraBars.LinkPersistInfo(barButtonItemDelete) });
-            popupMenu1.Manager = barManager1;
-            popupMenu1.Name = "popupMenu1";
-            // 
             // barButtonItemEdit
             // 
             barButtonItemEdit.Caption = "수정";
@@ -179,6 +171,12 @@
             barButtonItemDelete.Caption = "삭제";
             barButtonItemDelete.Id = 1;
             barButtonItemDelete.Name = "barButtonItemDelete";
+            // 
+            // popupMenu1
+            // 
+            popupMenu1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barButtonItemEdit), new DevExpress.XtraBars.LinkPersistInfo(barButtonItemDelete) });
+            popupMenu1.Manager = barManager1;
+            popupMenu1.Name = "popupMenu1";
             // 
             // Contact
             // 

@@ -49,8 +49,9 @@
             arcScaleSpindleCapComponent1 = new DevExpress.XtraGauges.Win.Gauges.Circular.ArcScaleSpindleCapComponent();
             tableLayoutPanel3 = new TableLayoutPanel();
             stackPanel1 = new DevExpress.Utils.Layout.StackPanel();
-            simpleButton1 = new DevExpress.XtraEditors.SimpleButton();
+            btn_memoAdd = new DevExpress.XtraEditors.SimpleButton();
             memoPanel = new DevExpress.XtraEditors.XtraScrollableControl();
+            p_memoList = new DevExpress.Utils.Layout.StackPanel();
             schedulerDataStorage1 = new DevExpress.XtraScheduler.SchedulerDataStorage(components);
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -69,6 +70,8 @@
             tableLayoutPanel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)stackPanel1).BeginInit();
             stackPanel1.SuspendLayout();
+            memoPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)p_memoList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)schedulerDataStorage1).BeginInit();
             SuspendLayout();
             // 
@@ -288,7 +291,7 @@
             // 
             // stackPanel1
             // 
-            stackPanel1.Controls.Add(simpleButton1);
+            stackPanel1.Controls.Add(btn_memoAdd);
             stackPanel1.Dock = DockStyle.Fill;
             stackPanel1.Location = new Point(0, 0);
             stackPanel1.Margin = new Padding(0);
@@ -297,28 +300,40 @@
             stackPanel1.TabIndex = 0;
             stackPanel1.UseSkinIndents = true;
             // 
-            // simpleButton1
+            // btn_memoAdd
             // 
-            simpleButton1.Appearance.BackColor = Color.FromArgb(192, 255, 192);
-            simpleButton1.Appearance.Font = new Font("맑은 고딕", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            simpleButton1.Appearance.Options.UseBackColor = true;
-            simpleButton1.Appearance.Options.UseFont = true;
-            simpleButton1.Dock = DockStyle.Left;
-            simpleButton1.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("simpleButton1.ImageOptions.SvgImage");
-            simpleButton1.Location = new Point(13, 0);
-            simpleButton1.Name = "simpleButton1";
-            simpleButton1.Size = new Size(159, 50);
-            simpleButton1.TabIndex = 0;
-            simpleButton1.Text = "메모 추가";
-            simpleButton1.Click += simpleButton1_Click;
+            btn_memoAdd.Appearance.BackColor = Color.FromArgb(192, 255, 192);
+            btn_memoAdd.Appearance.Font = new Font("맑은 고딕", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_memoAdd.Appearance.Options.UseBackColor = true;
+            btn_memoAdd.Appearance.Options.UseFont = true;
+            btn_memoAdd.Dock = DockStyle.Left;
+            btn_memoAdd.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btn_memoAdd.ImageOptions.SvgImage");
+            btn_memoAdd.Location = new Point(13, 0);
+            btn_memoAdd.Name = "btn_memoAdd";
+            btn_memoAdd.Size = new Size(159, 50);
+            btn_memoAdd.TabIndex = 0;
+            btn_memoAdd.Text = "메모 추가";
+            btn_memoAdd.Click += btn_memoAdd_Click;
             // 
             // memoPanel
             // 
+            memoPanel.Controls.Add(p_memoList);
             memoPanel.Dock = DockStyle.Fill;
             memoPanel.Location = new Point(3, 53);
             memoPanel.Name = "memoPanel";
             memoPanel.Size = new Size(500, 706);
             memoPanel.TabIndex = 1;
+            // 
+            // p_memoList
+            // 
+            p_memoList.AutoScroll = true;
+            p_memoList.Dock = DockStyle.Fill;
+            p_memoList.LayoutDirection = DevExpress.Utils.Layout.StackPanelLayoutDirection.TopDown;
+            p_memoList.Location = new Point(0, 0);
+            p_memoList.Name = "p_memoList";
+            p_memoList.Size = new Size(500, 706);
+            p_memoList.TabIndex = 0;
+            p_memoList.UseSkinIndents = true;
             // 
             // schedulerDataStorage1
             // 
@@ -366,6 +381,8 @@
             tableLayoutPanel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)stackPanel1).EndInit();
             stackPanel1.ResumeLayout(false);
+            memoPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)p_memoList).EndInit();
             ((System.ComponentModel.ISupportInitialize)schedulerDataStorage1).EndInit();
             ResumeLayout(false);
         }
@@ -391,7 +408,8 @@
         private DevExpress.XtraScheduler.SchedulerDataStorage schedulerDataStorage1;
         private TableLayoutPanel tableLayoutPanel3;
         private DevExpress.Utils.Layout.StackPanel stackPanel1;
-        private DevExpress.XtraEditors.SimpleButton simpleButton1;
+        private DevExpress.XtraEditors.SimpleButton btn_memoAdd;
         private DevExpress.XtraEditors.XtraScrollableControl memoPanel;
+        private DevExpress.Utils.Layout.StackPanel p_memoList;
     }
 }

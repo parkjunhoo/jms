@@ -91,7 +91,6 @@ namespace jms.Popup
             simpleButton2.Size = new Size(140, 38);
             simpleButton2.TabIndex = 1;
             simpleButton2.Text = "등록";
-            simpleButton2.Click += simpleButton2_Click;
             // 
             // simpleButton1
             // 
@@ -108,7 +107,6 @@ namespace jms.Popup
             simpleButton1.Size = new Size(140, 38);
             simpleButton1.TabIndex = 0;
             simpleButton1.Text = "취소";
-            simpleButton1.Click += simpleButton1_Click;
             // 
             // tableLayoutPanel2
             // 
