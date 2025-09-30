@@ -13,7 +13,7 @@ namespace jms.Form
         private void MainForm_Load(object sender, EventArgs e)
         {
             p_main.Controls.Clear();
-            LoadPage(new Home());
+            LoadPage(new WorkLog());
         }
 
         private void LoadPage(UserControl page)
