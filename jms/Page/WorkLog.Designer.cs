@@ -33,6 +33,7 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             stackPanel1 = new DevExpress.Utils.Layout.StackPanel();
             btn_makeTimeLog = new DevExpress.XtraEditors.SimpleButton();
+            btn_apply = new DevExpress.XtraEditors.SimpleButton();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)stackPanel1).BeginInit();
             stackPanel1.SuspendLayout();
@@ -68,6 +69,7 @@
             // stackPanel1
             // 
             stackPanel1.Controls.Add(btn_makeTimeLog);
+            stackPanel1.Controls.Add(btn_apply);
             stackPanel1.Dock = DockStyle.Fill;
             stackPanel1.Location = new Point(3, 3);
             stackPanel1.Name = "stackPanel1";
@@ -84,6 +86,17 @@
             btn_makeTimeLog.TabIndex = 1;
             btn_makeTimeLog.Text = "참고용 시간 생성";
             btn_makeTimeLog.Click += btn_makeTimeLog_Click;
+            // 
+            // btn_apply
+            // 
+            btn_apply.ImageOptions.Image = (Image)resources.GetObject("simpleButton1.ImageOptions.Image");
+            btn_apply.Location = new Point(241, 4);
+            btn_apply.Margin = new Padding(10, 3, 10, 3);
+            btn_apply.Name = "btn_apply";
+            btn_apply.Size = new Size(171, 36);
+            btn_apply.TabIndex = 2;
+            btn_apply.Text = "엑셀 적용";
+            btn_apply.Click += btn_apply_Click;
             // 
             // WorkLog
             // 
@@ -106,5 +119,6 @@
         private TableLayoutPanel tableLayoutPanel1;
         private DevExpress.Utils.Layout.StackPanel stackPanel1;
         private DevExpress.XtraEditors.SimpleButton btn_makeTimeLog;
+        private DevExpress.XtraEditors.SimpleButton btn_apply;
     }
 }

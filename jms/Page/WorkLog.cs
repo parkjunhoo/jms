@@ -1,20 +1,34 @@
 ﻿using DevExpress.Spreadsheet;
-using DevExpress.XtraSpreadsheet.Commands;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
+using DevExpress.XtraEditors;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Runtime.InteropServices;
+using Excel = Microsoft.Office.Interop.Excel;
+
 
 namespace jms.Page
 {
     public partial class WorkLog : UserControl
     {
+
+        [DllImport("ole32.dll", CharSet = CharSet.Unicode)]
+        private static extern int CLSIDFromProgID([MarshalAs(UnmanagedType.LPWStr)] string progId, out Guid clsid);
+
+        [DllImport("oleaut32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
+        private static extern void GetActiveObject(ref Guid rclsid, IntPtr reserved, [MarshalAs(UnmanagedType.IUnknown)] out object ppunk);
+
+        static Excel.Application GetRunningExcel()
+        {
+            Guid clsid;
+            CLSIDFromProgID("Excel.Application", out clsid);
+
+            object obj;
+            GetActiveObject(ref clsid, IntPtr.Zero, out obj);
+
+            return (Excel.Application)obj;
+        }
+
+
+
         public class TimeLog()
         {
             public TimeSpan 퍼블릭하우스단속;
@@ -151,6 +165,49 @@ namespace jms.Page
             worksheet.Cells["E20"].Value = tl.주차단속종료.ToString(@"h\:mm");
             worksheet.Cells["E21"].Value = tl.업장개방종료.ToString(@"h\:mm");
 
+
         }
+
+        private void btn_apply_Click(object sender, EventArgs e)
+        {
+            DialogResult result = XtraMessageBox.Show("저장하시겠습니까?", "확인",
+                                          MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+
+            Excel.Application excelApp = GetRunningExcel();
+
+            Excel.Workbook targetWb = null;
+            Excel.Worksheet targetWs = null;
+
+            foreach (Excel.Workbook wb in excelApp.Workbooks)
+            {
+                foreach (Excel.Worksheet ws in wb.Worksheets)
+                {
+                    targetWb = wb;
+                    targetWs = ws;
+                    break;
+                }
+                if (targetWs != null)
+                {
+                    break;
+                }
+            }
+
+            if (targetWs != null)
+            {
+                targetWs.Range["A1"].Value = "dd";
+            }
+            else
+            {
+                XtraMessageBox.Show("업무 일지가 열려있지 않습니다.", "알림", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+
     }
 }
